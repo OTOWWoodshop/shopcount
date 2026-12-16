@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woodshop Heat Chart</title>
+<style>
+ :root{--fg:#1f2a37;--muted:#5b6673;--bg:#ffffff}
+ @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#e8edf2;--muted:#a9b4c0;--bg:#16202b}}
+ :root[data-theme="dark"]{--fg:#e8edf2;--muted:#a9b4c0;--bg:#16202b}
+ html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+ img{display:block;width:100%;max-width:760px;height:auto;border-radius:6px}
+ p{font-size:13px;color:var(--muted);margin:6px 0 0}
+</style></head>
+<body>
+<img id="h" alt="Woodshop heat chart: average members in the shop by day and hour, last 3 months">
+<p id="s">Loading&hellip;</p>
+<script>
+fetch('https://api.github.com/gists/a665429ba306ddccedca023b09c33db1',{cache:'no-store'})
+.then(function(r){if(!r.ok)throw 0;return r.json();})
+.then(function(g){var d=JSON.parse(g.files['heat.json'].content);
+  document.getElementById('h').src='data:image/png;base64,'+d.png;
+  document.getElementById('s').textContent='Updated '+d.updated;})
+.catch(function(){document.getElementById('s').textContent='Heat chart not available right now.';});
+</script>
+</body></html>
